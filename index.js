@@ -42,7 +42,8 @@ async function run() {
     // Get tasks for logged-in user
     app.get("/mytasks", async (req, res) => {
       const userEmail = req.headers["x-user-email"];
-      if (!userEmail) return res.status(400).send({ message: "Missing user email" });
+      if (!userEmail)
+        return res.status(400).send({ message: "Missing user email" });
       try {
         const tasks = await taskCollection.find({ userEmail }).toArray();
         res.send(tasks);
@@ -113,9 +114,13 @@ async function run() {
     app.delete("/tasks/:id", async (req, res) => {
       const { id } = req.params;
       try {
-        const result = await taskCollection.deleteOne({ _id: new ObjectId(id) });
+        const result = await taskCollection.deleteOne({
+          _id: new ObjectId(id),
+        });
         if (result.deletedCount === 0) {
-          return res.status(404).send({ message: "Task not found or already deleted" });
+          return res
+            .status(404)
+            .send({ message: "Task not found or already deleted" });
         }
         res.send({ message: "Task deleted successfully" });
       } catch (err) {
@@ -134,7 +139,7 @@ async function run() {
       try {
         await bidsCollection.insertOne({
           userEmail,
-          taskId,
+          taskId: new ObjectId(taskId),
           bidDate: new Date(),
         });
         res.send({ message: "Bid recorded" });
@@ -147,13 +152,30 @@ async function run() {
     app.get("/bids/count", async (req, res) => {
       const userEmail = req.headers["x-user-email"];
       if (!userEmail) {
-        return res.status(400).send({ message: "Missing user email in header" });
+        return res
+          .status(400)
+          .send({ message: "Missing user email in header" });
       }
       try {
         const count = await bidsCollection.countDocuments({ userEmail });
         res.send({ bidsCount: count });
       } catch (error) {
         res.status(500).send({ message: "Failed to fetch bid count" });
+      }
+    });
+
+    // GET /tasks/:taskId/bids/count - get bids count for a specific task
+    app.get("/tasks/:taskId/bids/count", async (req, res) => {
+      const { taskId } = req.params;
+      if (!taskId) return res.status(400).send({ message: "Missing taskId" });
+
+      try {
+        const count = await bidsCollection.countDocuments({
+          taskId: new ObjectId(taskId),
+        });
+        res.send({ bidsCount: count });
+      } catch (error) {
+        res.status(500).send({ message: "Failed to fetch bids count" });
       }
     });
 
