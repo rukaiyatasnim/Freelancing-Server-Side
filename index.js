@@ -59,19 +59,18 @@ async function run() {
       res.send(result);
     });
 
+
     // Get task by id
     app.get("/tasks/:id", async (req, res) => {
       const { id } = req.params;
 
-      if (!ObjectId.isValid(id)) {
-        return res.status(400).send({ message: "Invalid task ID" });
-      }
-
       try {
         const task = await taskCollection.findOne({ _id: new ObjectId(id) });
+
         if (!task) {
           return res.status(404).send({ message: "Task not found" });
         }
+
         res.send(task);
       } catch (error) {
         console.error(error);
