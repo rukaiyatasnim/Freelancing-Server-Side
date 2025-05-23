@@ -1,47 +1,44 @@
-Hirero — Freelance Task Marketplace (Backend)
-Developed by: Rukaiya Tasnim
 
-🚀 Purpose
-Backend API to support CRUD operations for tasks and user management in the Hirero freelance task marketplace.
+# 🎯 Hirero — Freelance Task Marketplace (Backend)
 
-🧰 Technologies & Tools Used
-Node.js — JavaScript runtime environment
+**Purpose:**  
+Backend API for managing freelance tasks and user operations securely in the Hirero platform.
 
-Express.js — Backend web framework for API creation
+**Developed by:** Rukaiya Tasnim
 
-MongoDB — NoSQL database for storing tasks and user data
+---
 
-Mongoose — ODM for MongoDB schema and querying
+## 🔑 Key Features
 
-Firebase Admin SDK — For authentication verification (optional)
+- ✅ User Authentication & Email Verification (optional via Firebase)
+- ➕ Create New Task (protected route)
+- 📃 Get All Tasks (public)
+- 🔍 Get Single Task Details (protected)
+- ✏️ Update Task Info (protected)
+- ❌ Delete Task (protected)
+- 👤 Get My Tasks by Email
+- 🔄 Bids Count Increment
 
-dotenv — Manage environment variables securely
+---
 
-Cors — Enable cross-origin requests
+## 🧰 Technologies & Tools Used
 
-Nodemon — Development tool for auto-restart
+- Node.js – JavaScript runtime
+- Express.js – Server framework
+- MongoDB – Database
+- Mongoose – MongoDB object modeling
+- dotenv – Environment variable handling
+- Cors – Enable cross-origin access
+- Nodemon – Auto server reload during development
+- Firebase Admin SDK – Optional for verifying users
 
-🔑 Features & API Endpoints
-User Authentication:
+---
 
-Verify user identity (email-based or Firebase token verification)
+## ⚙️ Environment Setup
 
-Task Management:
+Create a `.env` file and include:
 
-Create Task — POST /tasks (protected)
+## 📦 Install Dependencies
 
-Read Tasks: GET /tasks — fetch all tasks
-
-Read Task Detail: GET /tasks/:id (protected)
-
-Update Task: PATCH /tasks/:id (protected)
-
-Delete Task: DELETE /tasks/:id (protected)
-
-User-specific Tasks:
-
-GET /tasks/user/:email — fetch tasks posted by a specific user
-
-Bids Count Update:
-
-Increment bids count on task when bid placed
+```bash
+npm install
