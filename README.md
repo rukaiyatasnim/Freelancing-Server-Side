@@ -5,6 +5,7 @@
 Backend API for managing freelance tasks and user operations securely in the Hirero platform.
 
 **Developed by:** Rukaiya Tasnim
+🔗 Live Website: https://freelancer-726da.web.app/
 
 ---
 
