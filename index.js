@@ -23,7 +23,6 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    await client.connect();
     const database = client.db("taskManager");
     const taskCollection = database.collection("tasks");
     const bidsCollection = database.collection("bids");
@@ -187,10 +186,10 @@ async function run() {
       }
     });
 
-    await client.db("admin").command({ ping: 1 });
+    // await client.db("admin").command({ ping: 1 });
     console.log("✅ Connected to MongoDB!");
   } finally {
-    // optional: await client.close();
+    //  await client.close();
   }
 }
 
@@ -198,8 +197,4 @@ run().catch(console.dir);
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
-});
-
-app.listen(port, () => {
-  console.log(`🚀 Server running on http://localhost:${port}`);
 });
