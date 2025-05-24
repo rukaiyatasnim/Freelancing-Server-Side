@@ -6,7 +6,6 @@ const { MongoClient, ServerApiVersion } = require("mongodb");
 require("dotenv").config();
 
 const app = express();
-// Render বা অন্য সার্ভারে deploy করার জন্য process.env.PORT ব্যবহার করো
 const port = process.env.PORT || 3000;
 
 app.use(cors());
